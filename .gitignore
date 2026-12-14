@@ -6,3 +6,4 @@ data_raw/
 *.xlsx
 *.zip
 *.parquet
+!docs/tool/samples/*.csv
