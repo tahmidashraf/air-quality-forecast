@@ -11,7 +11,7 @@
   const clearErr = () => $("err").classList.remove("on");
   let phase = "load";   // maps engine progress (0-100) onto one bar
   E.onProgress((m, p) => setProg(m, phase === "eval" ? 82 + p * .18 : phase === "prep" ? 2 + p * .08 : p * .5));
-  const engine = () => E.start(["pandas", "lightgbm"], "forecast.py?v=3");
+  const engine = () => E.start(["pandas", "lightgbm"], "forecast.py?v=4");
   engine().catch(() => {});   // start warming up Python as soon as the page opens
 
   // ------------------------------------------------ Chronos session (downloaded once, then cached by the browser)

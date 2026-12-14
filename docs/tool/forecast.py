@@ -138,9 +138,11 @@ def _lgbm_forecast(s, e, h, m, freq):
                             colsample_bytree=.9, verbose=-1, n_jobs=1).fit(X[ok], hist[ok])
     ext = hist.copy(); idx = pd.date_range(hist.index[-1], periods=h + 1, freq=freq)[1:]
     out = []
+    tail = 2 * max(m, 4) + 8                                    # features only need the last two seasons
     for t in idx:                                               # recursive: each step feeds the next
         ext.loc[t] = np.nan
-        Xt, _ = _feats(ext, ext.index, m, freq)
+        w = ext.iloc[-tail:]
+        Xt, _ = _feats(w, w.index, m, freq)
         p = float(mdl.predict(Xt.iloc[[-1]])[0]); ext.loc[t] = p; out.append(p)
     return np.array(out)
 
