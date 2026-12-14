@@ -1,0 +1,7 @@
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+
+Modifications by Md Tahmid Ashraf Chowdhury (2026): the model amazon/chronos-bolt-small was exported to ONNX
+(opset 18) with a fixed 512-step context window and dynamically quantised to 8-bit weights
+(chronos-bolt-small.int8.onnx). Export script: scripts/export_chronos.py. Licensed under the Apache License 2.0
+(see LICENSE-chronos-bolt.txt).

@@ -69,7 +69,7 @@
     const render = (p = state.prog) => {
       state.prog = p;
       const { c, w, h } = K.setup(cv, o.height || 320), P = { l: 52, r: 16, t: 14, b: 34 };
-      const n = o.x.length, all = o.series.flatMap(s => s.data).filter(v => v != null);
+      const n = o.x.length, all = o.series.flatMap(s => s.data).concat((o.ranges || []).flatMap(r => r.lo.concat(r.hi))).filter(v => v != null);
       const ticks = nice(o.yMin ?? Math.min(0, ...all), o.yMax ?? Math.max(...all));
       const y0 = ticks[0], y1 = ticks[ticks.length - 1];
       const X = i => P.l + (w - P.l - P.r) * (n === 1 ? .5 : i / (n - 1)), Y = v => P.t + (h - P.t - P.b) * (1 - (v - y0) / (y1 - y0));
@@ -81,6 +81,11 @@
       if (o.yLine != null) { c.setLineDash([4, 4]); c.strokeStyle = css("--warn"); c.beginPath(); c.moveTo(P.l, Y(o.yLine)); c.lineTo(w - P.r, Y(o.yLine)); c.stroke(); c.setLineDash([]); c.fillStyle = css("--warn"); c.textAlign = "left"; c.fillText(o.yLineLabel || "", P.l + 6, Y(o.yLine) - 6); }
       if (o.vLine != null) { const vx = X(o.vLine); c.save(); c.setLineDash([4, 4]); c.strokeStyle = css("--mute"); c.beginPath(); c.moveTo(vx, P.t); c.lineTo(vx, h - P.b); c.stroke(); c.setLineDash([]); c.fillStyle = css("--mute"); c.textAlign = "left"; c.fillText(o.vLineLabel || "", vx + 5, P.t + 12); c.restore(); }
       const upto = p * (n - 1);
+      (o.ranges || []).forEach(r => {   // shaded uncertainty band between r.lo and r.hi
+        c.save(); c.beginPath(); c.rect(0, 0, X(upto) + 1, h); c.clip(); c.beginPath(); let st = false;
+        r.lo.forEach((v, i) => { if (v == null) return; st ? c.lineTo(X(i), Y(v)) : (c.moveTo(X(i), Y(v)), st = true); });
+        for (let i = r.hi.length - 1; i >= 0; i--) if (r.hi[i] != null) c.lineTo(X(i), Y(r.hi[i]));
+        c.closePath(); c.fillStyle = r.color; c.fill(); c.restore(); });
       o.series.forEach(s => {
         c.save(); c.beginPath(); c.rect(0, 0, X(upto) + 1, h); c.clip();
         if (s.fill) { c.beginPath(); let st = false; s.data.forEach((v, i) => { if (v == null) return; st ? c.lineTo(X(i), Y(v)) : (c.moveTo(X(i), Y(v)), st = true); }); c.lineTo(X(n - 1), Y(y0)); c.lineTo(X(0), Y(y0)); c.closePath();

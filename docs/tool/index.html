@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AirCast Forecast Studio · Forecast your own time series in the browser</title>
+<meta name="description" content="Upload any time series and backtest Chronos-Bolt, LightGBM and a seasonal baseline on it, with calibrated intervals. Runs entirely in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css?v=3">
+<link rel="stylesheet" href="../assets/tool.css?v=1">
+<style>:root{--acc:#0ea5e9;--acc2:#8b5cf6}</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../"><i>Air</i>AirCast</a>
+  <nav><a href="../">Case study</a><a href="#tool">Forecast Studio</a><a href="#how">How it works</a></nav>
+  <a class="iconbtn" href="https://github.com/tahmidashraf/air-quality-forecast" title="Code on GitHub" aria-label="Code on GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></a>
+  <button class="iconbtn" data-theme-toggle aria-label="Switch theme">◐</button>
+</div></header>
+
+<section class="toolhero"><div class="wrap">
+  <span class="eyebrow">● Free tool · Chronos-Bolt foundation model · LightGBM</span>
+  <h1>Forecast Studio: backtest <span style="background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent">your own time series</span></h1>
+  <p>Upload a CSV with a date column and a number to forecast: sales, sensor readings, web traffic, energy use. Forecast Studio tests three methods on the most recent part of your data, tells you which one would have worked best, and gives a forecast with calibrated 80% intervals.</p>
+  <div class="privacy">🔒 Runs entirely in your browser. Your file is never uploaded.</div>
+  <div class="steps3">
+    <div><b>1 · Upload</b>CSV with a date or time column. Hourly to yearly data, gaps allowed.</div>
+    <div><b>2 · Backtest</b>Rolling-origin test over the last 5 forecast windows, with intervals calibrated on 5 earlier ones.</div>
+    <div><b>3 · Forecast</b>Up to 64 steps ahead from the best method, downloadable as CSV and PDF.</div>
+  </div>
+</div></section>
+
+<section id="tool" style="padding-top:10px"><div class="wrap">
+  <div class="card">
+    <div class="drop" id="drop"><div class="ico">⇪</div><h3>Drop a CSV here or click to choose</h3><p>Comma, semicolon or tab separated. Up to 150 MB.</p>
+      <div class="btns"><button class="btn" data-sample="samples/beijing_daily_pm25.csv">Try: daily PM2.5 (Beijing)</button><button class="btn" data-sample="samples/hourly_temperature.csv">Try: hourly temperature</button></div></div>
+    <div class="fileinfo" id="fileinfo"></div>
+    <div id="mapping" style="display:none">
+      <div class="preview" id="preview"></div>
+      <div class="mapgrid">
+        <label>Date / time column<select id="mDate"></select></label>
+        <label>Value to forecast<select id="mTarget"></select></label>
+        <label>Combine values in each time step<select id="mAgg"><option value="mean">Average</option><option value="sum">Sum</option><option value="max">Maximum</option><option value="min">Minimum</option></select></label>
+        <label>Forecast horizon (steps, blank = automatic)<input id="mH" type="number" min="1" max="64" placeholder="auto"></label>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:20px"><input id="mDay" type="checkbox" style="width:auto;margin:0"> Dates are day-first (31/01/2024)</label>
+      </div>
+      <div class="btns" style="margin-top:16px"><button class="btn primary" id="run">Run backtest and forecast</button></div>
+    </div>
+    <div class="prog" id="prog"><div class="bar"><i></i></div><div class="msg"></div></div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="results" id="results" style="margin-top:22px">
+    <div class="card" style="margin-bottom:18px"><div class="kicker" style="font:600 12px var(--mono);color:var(--acc2);text-transform:uppercase;letter-spacing:.1em">Recommendation</div>
+      <h2 id="rTitle" style="margin:6px 0 6px"></h2><p id="rText" style="margin:0;color:var(--ink2)"></p>
+      <div class="dl"><button class="btn primary" id="dlCsv">Download forecast CSV</button><button class="btn" id="dlPdf">Download PDF report</button></div></div>
+    <div class="card chartcard" style="margin-bottom:18px"><div class="head"><h3>Forecast</h3>
+      <div class="legend"><span><b style="background:#94a3b8"></b>History</span><span><b style="background:#8b5cf6"></b>Chronos-Bolt</span><span><b style="background:#0ea5e9"></b>LightGBM</span><span><b style="background:#f59e0b"></b>Seasonal naive</span></div></div>
+      <canvas id="cFinal"></canvas><div class="note" id="finalNote"></div></div>
+    <div class="grid g2">
+      <div class="card"><h3 style="margin-bottom:10px">Backtest results (average over the last <span id="nWin"></span> windows)</h3>
+        <table class="t" id="tRes"><thead><tr><th>Method</th><th class="n">MAE</th><th class="n">MASE</th><th class="n">sMAPE</th><th class="n">80% coverage</th></tr></thead><tbody></tbody></table>
+        <div class="note">MASE below 1 beats the seasonal naive forecast's in-sample error. A good 80% interval covers close to 80% of actual values.</div></div>
+      <div class="card chartcard"><div class="head"><h3>Most recent backtest window</h3>
+        <div class="legend"><span><b style="background:#111827"></b>Actual</span><span><b style="background:#8b5cf6"></b>Chronos</span><span><b style="background:#0ea5e9"></b>LightGBM</span></div></div><canvas id="cLast"></canvas></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sec-h"><div class="kicker">How it works</div><h2>Three methods, tested the honest way</h2></div>
+  <div class="grid g3">
+    <div class="card"><h3>Chronos-Bolt</h3><p>Amazon's pretrained forecasting foundation model (Apache-2.0), converted to ONNX and compressed to 8-bit. It forecasts series it has never seen, with no training, and gives its own quantile intervals. It runs on ONNX Runtime Web.</p></div>
+    <div class="card"><h3>LightGBM</h3><p>Gradient-boosted trees on lag, rolling and calendar features, refitted at every backtest origin and forecast one step at a time. Its 80% intervals are split-conformal, calibrated on earlier windows.</p></div>
+    <div class="card"><h3>Seasonal naive</h3><p>Repeats the last season (24 hours, 7 days, 12 months and so on). Any method worth using should beat it, and MASE measures by how much.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Privacy and limits</h3><p>The analysis runs in Python (Pyodide 0.29) and ONNX Runtime Web 1.31 inside your browser tab; nothing is sent to a server. The first run downloads the Python runtime (about 40 MB) and the model (48 MB) once, and later runs are much faster. Chronos looks at up to the last 512 points. Forecasts beyond 64 steps, and variables known in advance such as promotions, are not supported.</p></div>
+</div></section>
+
+<footer><div class="wrap"><span>Built by <a href="https://github.com/tahmidashraf">Md Tahmid Ashraf Chowdhury</a> · Chronos-Bolt by Amazon (Apache-2.0)</span><span><a href="https://github.com/tahmidashraf/air-quality-forecast">Code (MIT)</a></span></div></footer>
+<script src="../assets/kit.js?v=3"></script>
+<script>window.ENGINE_WORKER = "../assets/engine.worker.js";</script>
+<script src="../assets/engine.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.all.min.js"></script>
+<script src="tool.js?v=3"></script>
+</body>
+</html>

@@ -27,6 +27,25 @@ Exact figures, including 95% bootstrap intervals, are written to `docs/data/summ
 3. **Validation.** A time split (training before March 2016, testing after it) plus leave-one-station-out.
 4. **Baselines.** Persistence, climatology and ridge regression, compared with XGBoost.
 
+## Forecast Studio: use it on your own data
+
+**Tool:** https://tahmidashraf.github.io/air-quality-forecast/tool/
+
+Upload any CSV with a date column and a number (sales, sensor readings, traffic, energy use) and Forecast Studio backtests three methods on the most recent part of your data:
+
+| Method | What it is |
+|---|---|
+| **Chronos-Bolt** | Amazon's pretrained forecasting foundation model (Apache-2.0), exported to ONNX and quantised to 8-bit (48 MB). It runs in ONNX Runtime Web 1.31 and forecasts with no training. |
+| **LightGBM** | Gradient-boosted trees on lag, rolling and calendar features, refitted at every origin; split-conformal 80% intervals calibrated on earlier windows. |
+| **Seasonal naive** | Repeats the last season; the baseline behind MASE. |
+
+- **It handles messy files:** it detects the time step, regularises the series, reads day-first and month-first dates, and accepts decimal commas.
+- **It reports** MAE, RMSE, sMAPE, MASE and interval coverage over rolling-origin windows.
+- **You can download** the forecast as CSV and a one-page PDF report.
+- **It runs entirely in the browser** through Pyodide 0.29 (Python 3.13, pandas, LightGBM 4.6) in a Web Worker; no data leaves the page.
+
+The int8 export matches the official PyTorch model to within 0.3% MAE on 131 test forecasts. `scripts/export_chronos.py` reproduces it; see `docs/models/NOTICE.txt`.
+
 ## Run it
 
 ```bash
