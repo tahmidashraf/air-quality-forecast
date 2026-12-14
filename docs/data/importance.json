@@ -1,0 +1,78 @@
+[
+ {
+  "feature": "PM2.5 today",
+  "mae_increase": 8.89
+ },
+ {
+  "feature": "Wind north-south",
+  "mae_increase": 3.57
+ },
+ {
+  "feature": "Wind speed",
+  "mae_increase": 1.8
+ },
+ {
+  "feature": "Pressure",
+  "mae_increase": 1.35
+ },
+ {
+  "feature": "Rainfall",
+  "mae_increase": 1.14
+ },
+ {
+  "feature": "NO2 today",
+  "mae_increase": 1.1
+ },
+ {
+  "feature": "Dew point",
+  "mae_increase": 0.6
+ },
+ {
+  "feature": "PM2.5 2 days ago",
+  "mae_increase": 0.57
+ },
+ {
+  "feature": "PM2.5 3-day mean",
+  "mae_increase": 0.47
+ },
+ {
+  "feature": "Day of week",
+  "mae_increase": 0.4
+ },
+ {
+  "feature": "PM2.5 1 day ago",
+  "mae_increase": 0.3
+ },
+ {
+  "feature": "Temperature",
+  "mae_increase": 0.24
+ },
+ {
+  "feature": "Season (sin)",
+  "mae_increase": 0.21
+ },
+ {
+  "feature": "Wind east-west",
+  "mae_increase": 0.11
+ },
+ {
+  "feature": "Season (cos)",
+  "mae_increase": 0.08
+ },
+ {
+  "feature": "PM2.5 6 days ago",
+  "mae_increase": -0.08
+ },
+ {
+  "feature": "CO today",
+  "mae_increase": -0.2
+ },
+ {
+  "feature": "PM2.5 7-day mean",
+  "mae_increase": -0.24
+ },
+ {
+  "feature": "PM10 today",
+  "mae_increase": -0.26
+ }
+]

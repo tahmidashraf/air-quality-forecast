@@ -1,0 +1,98 @@
+[
+ {
+  "station": "Aotizhongxin",
+  "n_test_days": 351,
+  "mean_pm25": 81.0,
+  "MAE_all_stations": 37.63,
+  "MAE_station_held_out": 37.54,
+  "MAE_persistence": 46.2
+ },
+ {
+  "station": "Changping",
+  "n_test_days": 360,
+  "mean_pm25": 67.2,
+  "MAE_all_stations": 30.95,
+  "MAE_station_held_out": 31.04,
+  "MAE_persistence": 38.29
+ },
+ {
+  "station": "Dingling",
+  "n_test_days": 350,
+  "mean_pm25": 63.3,
+  "MAE_all_stations": 31.93,
+  "MAE_station_held_out": 32.01,
+  "MAE_persistence": 39.29
+ },
+ {
+  "station": "Dongsi",
+  "n_test_days": 332,
+  "mean_pm25": 89.2,
+  "MAE_all_stations": 41.51,
+  "MAE_station_held_out": 41.79,
+  "MAE_persistence": 49.58
+ },
+ {
+  "station": "Guanyuan",
+  "n_test_days": 351,
+  "mean_pm25": 82.6,
+  "MAE_all_stations": 37.0,
+  "MAE_station_held_out": 37.45,
+  "MAE_persistence": 45.35
+ },
+ {
+  "station": "Gucheng",
+  "n_test_days": 354,
+  "mean_pm25": 84.4,
+  "MAE_all_stations": 38.16,
+  "MAE_station_held_out": 38.21,
+  "MAE_persistence": 47.1
+ },
+ {
+  "station": "Huairou",
+  "n_test_days": 354,
+  "mean_pm25": 65.4,
+  "MAE_all_stations": 33.24,
+  "MAE_station_held_out": 34.14,
+  "MAE_persistence": 39.68
+ },
+ {
+  "station": "Nongzhanguan",
+  "n_test_days": 356,
+  "mean_pm25": 83.4,
+  "MAE_all_stations": 39.06,
+  "MAE_station_held_out": 38.8,
+  "MAE_persistence": 47.11
+ },
+ {
+  "station": "Shunyi",
+  "n_test_days": 333,
+  "mean_pm25": 77.9,
+  "MAE_all_stations": 37.74,
+  "MAE_station_held_out": 37.41,
+  "MAE_persistence": 44.81
+ },
+ {
+  "station": "Tiantan",
+  "n_test_days": 355,
+  "mean_pm25": 80.9,
+  "MAE_all_stations": 37.81,
+  "MAE_station_held_out": 37.79,
+  "MAE_persistence": 44.36
+ },
+ {
+  "station": "Wanliu",
+  "n_test_days": 360,
+  "mean_pm25": 77.9,
+  "MAE_all_stations": 37.03,
+  "MAE_station_held_out": 36.95,
+  "MAE_persistence": 44.28
+ },
+ {
+  "station": "Wanshouxigong",
+  "n_test_days": 346,
+  "mean_pm25": 86.4,
+  "MAE_all_stations": 39.96,
+  "MAE_station_held_out": 40.03,
+  "MAE_persistence": 46.84
+ }
+]

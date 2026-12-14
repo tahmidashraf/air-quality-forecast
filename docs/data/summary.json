@@ -1,0 +1,67 @@
+{
+ "dataset": {
+  "name": "Beijing Multi-Site Air Quality",
+  "source": "UCI Machine Learning Repository",
+  "license": "CC BY 4.0",
+  "stations": 12,
+  "hourly_rows": 420768,
+  "station_days": 17532,
+  "start": "2013-03-01",
+  "end": "2017-02-28",
+  "train_days": 12760,
+  "test_days": 4202,
+  "test_period": "2016-03-01 to 2017-02-27"
+ },
+ "models": [
+  {
+   "MAE": 44.37,
+   "RMSE": 66.22,
+   "R2": 0.161,
+   "MAE_CI": [
+    42.92,
+    45.88
+   ],
+   "model": "Persistence (tomorrow = today)"
+  },
+  {
+   "MAE": 49.93,
+   "RMSE": 69.29,
+   "R2": 0.081,
+   "MAE_CI": [
+    48.47,
+    51.35
+   ],
+   "model": "Climatology (station-month mean)"
+  },
+  {
+   "MAE": 38.11,
+   "RMSE": 55.35,
+   "R2": 0.414,
+   "MAE_CI": [
+    36.95,
+    39.35
+   ],
+   "model": "Ridge regression"
+  },
+  {
+   "MAE": 36.8,
+   "RMSE": 53.66,
+   "R2": 0.449,
+   "MAE_CI": [
+    35.73,
+    38.01
+   ],
+   "model": "Gradient boosting (XGBoost)"
+  }
+ ],
+ "skill_vs_persistence": 0.171,
+ "alert": {
+  "threshold": 75,
+  "precision": 0.616,
+  "recall": 0.787,
+  "share_unhealthy_days": 0.385,
+  "persistence_precision": 0.599,
+  "persistence_recall": 0.605
+ },
+ "mean_pm25_test": 78.2
+}
